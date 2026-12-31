@@ -1,5 +1,7 @@
 # Lab & Kitchen Escape 🧪🍳
 
+![Gameplay Demo](./assets/demo.gif)
+
 An 8-bit retro RPG basic science, biology, cooking measurements, and kitchen chemistry escape game PWA for ages 6–10!
 
 **[▶ Play Now on GitHub Pages](https://jacobbeasley.github.io/lab-kitchen-escape/)**
