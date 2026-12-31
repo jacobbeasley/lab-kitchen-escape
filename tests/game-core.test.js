@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { GAME_CONFIG } from "../src/config.js";
-import { LEVELS, generateScienceQuestion } from "../src/data/science-levels.js";
+import { LEVELS, LEVEL_LESSONS, generateScienceQuestion } from "../src/data/science-levels.js";
 import { generateLevelMaze, findPath } from "../src/maze-gen.js";
 import { createProfile, loadState, setResumeScene, addHallOfFameEntry, STORAGE_KEY } from "../src/storage.js";
 
@@ -49,4 +49,15 @@ test("profile & Hall of Fame storage", () => {
   assert.equal(loadState(mem).resumeScene.screen, "maze");
   addHallOfFameEntry({ name: "June", heroId: "june", stars: 24, levelReached: 7, levelName: "Mad Kitchen Castle", outcome: "victory" }, mem);
   assert.equal(loadState(mem).hallOfFame[0].stars, 24);
+});
+
+test("every Science world has 3-5 read-aloud pre-level lesson slides", () => {
+  for (const lvl of LEVELS) {
+    const slides = LEVEL_LESSONS[lvl.id];
+    assert.ok(Array.isArray(slides), `Missing lesson slides for ${lvl.id}`);
+    assert.ok(slides.length >= 3 && slides.length <= 5, `${lvl.id} should have 3-5 slides, got ${slides.length}`);
+    for (const s of slides) {
+      assert.ok(s.icon && s.title && Array.isArray(s.bullets) && s.bullets.length >= 2 && s.spoken, `Invalid slide in ${lvl.id}`);
+    }
+  }
 });

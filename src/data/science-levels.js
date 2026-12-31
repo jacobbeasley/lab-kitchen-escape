@@ -211,6 +211,257 @@ export const LEVELS = [
   }
 ];
 
+export const LEVEL_LESSONS = {
+  kitchen: [
+    {
+      icon: "🧼",
+      title: "Rule #1: Clean Hands & Safe Cooking",
+      bullets: [
+        "Always wash your hands with soap before touching food to wash away invisible germs.",
+        "Use oven mitts when taking hot pans out of the oven so your hands stay safe from burns.",
+        "Keep milk and eggs cold in the refrigerator so they stay fresh!"
+      ],
+      spoken: "Rule number one: Clean hands and safe cooking! Always wash your hands with soap before touching food to wash away germs. Use oven mitts for hot pans, and keep milk and eggs cold in the refrigerator!"
+    },
+    {
+      icon: "🥣",
+      title: "Measuring Cups & Spoons",
+      bullets: [
+        "Two half-cups (1/2 + 1/2) make 1 full cup, and four quarter-cups (1/4 × 4) make 1 full cup.",
+        "A Tablespoon (tbsp) is BIGGER than a Teaspoon (tsp) — 1 Tablespoon equals 3 Teaspoons!",
+        "Use a liquid measuring cup with a spout for milk or water, and a food thermometer to check heat."
+      ],
+      spoken: "Measuring cups and spoons! Two half-cups make one full cup, and four quarter-cups make one full cup. A tablespoon is bigger than a teaspoon — one tablespoon equals three teaspoons! Use a liquid measuring cup for milk or water."
+    },
+    {
+      icon: "🧊♨️",
+      title: "Freezing, Melting & Boiling",
+      bullets: [
+        "Water freezes into solid ice at 32°F (0°C).",
+        "Water boils into steam (water vapor gas) at 212°F (100°C).",
+        "Heat melts solid butter into liquid, and yeast makes gas bubbles that help bread dough rise!"
+      ],
+      spoken: "Freezing, melting, and boiling! Water freezes into solid ice at 32 degrees Fahrenheit, and boils into steam at 212 degrees Fahrenheit. Heat melts solid butter into liquid, and yeast makes tiny gas bubbles that help bread rise!"
+    },
+    {
+      icon: "👨‍🍳",
+      title: "Ready for the Kitchen Counter!",
+      bullets: [
+        "Remember: Soap washes germs, 2 half-cups = 1 cup, and Tablespoons beat Teaspoons!",
+        "Use what you learned to outrun Chef Teddy and the Boiling Milk Boss!"
+      ],
+      spoken: "You are ready for the Kitchen Counter! Remember clean hands, measuring cups, freezing, and boiling to outrun Chef Teddy and the Boiling Milk Boss!"
+    }
+  ],
+  garden: [
+    {
+      icon: "🌱",
+      title: "Parts of a Plant",
+      bullets: [
+        "Roots drink up water from the soil like tiny underground straws.",
+        "The stem carries water up to the leaves and holds the plant tall.",
+        "Green leaves use sunlight, water, and air to make food (photosynthesis)!"
+      ],
+      spoken: "Parts of a plant! Roots drink up water from the soil like tiny straws. The stem carries water upward, and green leaves use sunlight, water, and air to make food through photosynthesis!"
+    },
+    {
+      icon: "🌻🐝",
+      title: "Pollinators & Garden Helpers",
+      bullets: [
+        "Flowers have bright colors and sweet smells to attract bees and butterflies.",
+        "Every insect (like an ant or bee) has 6 legs — spiders have 8!",
+        "Earthworms dig tunnels that let air and water reach plant roots."
+      ],
+      spoken: "Pollinators and garden helpers! Flowers use bright colors and sweet smells to attract bees and butterflies. Every insect has six legs, and earthworms dig tunnels that bring air and water to plant roots."
+    },
+    {
+      icon: "🦋🐸",
+      title: "Amazing Animal Changes",
+      bullets: [
+        "A caterpillar transforms inside its chrysalis into a butterfly (metamorphosis).",
+        "A tadpole grows legs and turns into a frog!"
+      ],
+      spoken: "Amazing animal changes! A caterpillar transforms inside its chrysalis into a butterfly — that is called metamorphosis. And a tadpole grows legs and becomes a frog!"
+    },
+    {
+      icon: "🐶🐢",
+      title: "Animal Groups & Diets",
+      bullets: [
+        "Mammals (like puppies) have fur or hair and are warm-blooded.",
+        "Birds have feathers and lay eggs; Reptiles (like turtles) have dry scaly skin.",
+        "Animals that eat ONLY plants (like deer and cows) are called herbivores!"
+      ],
+      spoken: "Animal groups and diets! Mammals like puppies have fur or hair. Birds have feathers and lay eggs, and reptiles like turtles have scaly skin. Animals that eat only plants are called herbivores!"
+    }
+  ],
+  body: [
+    {
+      icon: "❤️🫁",
+      title: "Your Heart & Lungs",
+      bullets: [
+        "Your heart pumps blood all around your body — about 100,000 beats every day!",
+        "Your lungs fill up with air when you breathe, bringing oxygen into your blood.",
+        "Your ribcage forms a protective bony cage around your heart and lungs."
+      ],
+      spoken: "Your heart and lungs! Your heart pumps blood all around your body, and your lungs fill up with air to bring oxygen into your blood. Your ribs form a strong cage to protect them!"
+    },
+    {
+      icon: "🧠💪",
+      title: "Brain, Bones & Muscles",
+      bullets: [
+        "Your brain and nerves act as your body's control center, sending messages to every muscle.",
+        "Your skull protects your brain like a built-in helmet!",
+        "Over 600 muscles and joints help your bones bend and move when you run."
+      ],
+      spoken: "Brain, bones, and muscles! Your brain and nerves are your body's control center, protected by your skull like a built-in helmet. Over 600 muscles and joints help your bones move when you run!"
+    },
+    {
+      icon: "🍎💧",
+      title: "Fueling Your Body",
+      bullets: [
+        "Food travels down to your stomach to be broken down into energy.",
+        "Fruits and vegetables are packed with vitamins like Vitamin C.",
+        "Drinking water every day keeps your body working and cool!"
+      ],
+      spoken: "Fueling your body! Food travels down to your stomach for energy. Fruits and vegetables give you vitamins like Vitamin C, and drinking water every day keeps your body cool and strong."
+    },
+    {
+      icon: "👀😴",
+      title: "Senses, Skin & Sleep",
+      bullets: [
+        "Your skin is the largest organ on the outside of your body, shielding you from germs.",
+        "Your eyes detect light so you can see colors and shapes.",
+        "Getting 9 to 11 hours of sleep lets your body and brain grow and recharge!"
+      ],
+      spoken: "Senses, skin, and sleep! Your skin is your largest outside organ, your eyes detect light to see colors, and getting 9 to 11 hours of sleep helps your body and brain grow and recharge!"
+    }
+  ],
+  chemistry: [
+    {
+      icon: "🧪",
+      title: "The Three States of Matter",
+      bullets: [
+        "Solids (like a wooden block or ice) keep their own shape.",
+        "Liquids (like orange juice or milk) flow and take the shape of their cup.",
+        "Gases (like air inside a balloon or steam) spread out to fill their container!"
+      ],
+      spoken: "The three states of matter! Solids keep their own shape, liquids flow to match their cup, and gases like air inside a balloon spread out to fill their container!"
+    },
+    {
+      icon: "⛵🫧",
+      title: "Floating, Sinking & Dissolving",
+      bullets: [
+        "Objects less dense than water float (like a wooden cork or oil on top of water).",
+        "When sugar stirs into warm water and disappears, it dissolves into a solution.",
+        "A strainer easily separates solid pasta from liquid water!"
+      ],
+      spoken: "Floating, sinking, and dissolving! Objects less dense than water, like cork and oil, float on top. Sugar dissolves in warm water to make a solution, and a strainer separates solid pasta from water."
+    },
+    {
+      icon: "🌋🎂",
+      title: "Physical vs. Chemical Changes",
+      bullets: [
+        "Melting a popsicle is a physical change — heat turns solid into liquid.",
+        "Baking cake batter or mixing baking soda + vinegar are CHEMICAL changes that make something brand new!",
+        "Wet iron reacts with oxygen and water over time to form orange-brown rust."
+      ],
+      spoken: "Physical versus chemical changes! Melting a popsicle is a physical change. Mixing baking soda and vinegar makes fizzing gas bubbles, and baking cake batter or forming rust are chemical changes that create brand-new substances!"
+    }
+  ],
+  weather: [
+    {
+      icon: "☀️🌧️",
+      title: "The Water Cycle",
+      bullets: [
+        "Evaporation: The Sun heats puddle water into invisible water vapor rising into the sky.",
+        "Clouds are made of tiny water droplets and ice crystals.",
+        "Precipitation: Rain, snow, sleet, and hail falling back down to Earth!"
+      ],
+      spoken: "The water cycle! Evaporation happens when the Sun heats puddle water into vapor. Clouds form from tiny water droplets and ice, and precipitation is rain, snow, sleet, or hail falling back to Earth!"
+    },
+    {
+      icon: "🌈💨",
+      title: "Weather Tools & Sky Wonders",
+      bullets: [
+        "A thermometer measures how hot or cold the air is.",
+        "Wind is moving air caused by uneven heating from the Sun.",
+        "Rainbows appear when sunlight bends through raindrops, and summer brings the longest sunny days!"
+      ],
+      spoken: "Weather tools and sky wonders! A thermometer measures air temperature, wind is moving air, rainbows form when sunlight bends through raindrops, and summer brings the longest sunny days!"
+    },
+    {
+      icon: "🧲📐",
+      title: "Magnets & Simple Machines",
+      bullets: [
+        "Magnets attract iron and steel (like a steel paperclip), not wood or plastic.",
+        "Opposite poles (North + South) attract; same poles (North + North) push apart (repel)!",
+        "A ramp is an inclined plane, and a playground seesaw is a lever!"
+      ],
+      spoken: "Magnets and simple machines! Magnets attract steel paperclips. Opposite poles attract, while two North poles repel. A ramp is an inclined plane, and a seesaw is a lever!"
+    }
+  ],
+  space: [
+    {
+      icon: "☀️🪐",
+      title: "Our Solar System",
+      bullets: [
+        "The Sun is the giant star at the center of our Solar System, inside the Milky Way galaxy.",
+        "Mercury is closest to the Sun, Mars is the Red Planet, and Earth has liquid oceans and life.",
+        "Jupiter is the biggest planet, and Saturn is famous for its bright icy rings!"
+      ],
+      spoken: "Our Solar System! The Sun sits at the center inside the Milky Way galaxy. Mercury is closest to the Sun, Mars is the Red Planet, Jupiter is the biggest planet, and Saturn has bright icy rings!"
+    },
+    {
+      icon: "🌍🌗",
+      title: "Gravity, Orbit & Day/Night",
+      bullets: [
+        "Gravity is the invisible force that keeps our feet on the ground.",
+        "Earth spins on its axis once every 24 hours — that gives us Day and Night!",
+        "Earth takes 1 year (365 days) to orbit all the way around the Sun."
+      ],
+      spoken: "Gravity, orbit, and day and night! Gravity keeps our feet on the ground. Earth spins on its axis to create day and night, and takes 365 days — one full year — to orbit the Sun!"
+    },
+    {
+      icon: "🌕🔭",
+      title: "The Moon & Telescopes",
+      bullets: [
+        "The Moon orbits Earth and lights up the night sky by reflecting sunlight.",
+        "Astronomers use telescopes to see distant planets, rings, and craters up close!"
+      ],
+      spoken: "The Moon and telescopes! The Moon orbits Earth and shines by reflecting sunlight, and astronomers use telescopes to see distant planets and craters up close!"
+    }
+  ],
+  castle: [
+    {
+      icon: "🏰",
+      title: "Grand Science Review: Kitchen & Biology",
+      bullets: [
+        "Kitchen: 2 half-cups = 1 cup, Tablespoons > Teaspoons, freeze at 32°F, boil at 212°F.",
+        "Biology: Roots drink water, insects have 6 legs, mammals have fur, and hearts pump blood!"
+      ],
+      spoken: "Welcome to the Grand Science Finale! Remember your kitchen measurements and biology: roots drink water, insects have six legs, mammals have fur, and your heart pumps blood!"
+    },
+    {
+      icon: "🧪🧲",
+      title: "Grand Science Review: Chemistry & Weather",
+      bullets: [
+        "Matter comes in Solid, Liquid, and Gas; baking soda + vinegar fizzes with gas!",
+        "Water evaporates into clouds and falls as precipitation; opposite magnet poles attract!"
+      ],
+      spoken: "Chemistry and weather review! Matter comes in solid, liquid, and gas. Water evaporates into clouds and falls as precipitation, and opposite magnetic poles attract!"
+    },
+    {
+      icon: "🚀",
+      title: "Grand Science Review: Space Observatory",
+      bullets: [
+        "The Sun is our star, Jupiter is the biggest planet, Saturn has icy rings, and Mars is red.",
+        "Earth's gravity holds us down, and Earth's spin gives us Day and Night. Good luck, Junior Scientist!"
+      ],
+      spoken: "Space review! The Sun is our star, Jupiter is the biggest planet, Saturn has rings, and Earth's spin gives us day and night. Good luck in the Mad Kitchen Castle!"
+    }
+  ]
+};
+
 export function getLevel(id) {
   return LEVELS.find((l) => l.id === id) || LEVELS[0];
 }
