@@ -23,6 +23,11 @@ export function renderScienceChaseScreen(rootEl, ctx, levelId, monsterObj, openi
   let solved = 0;
   let errors = 0;
   let streak = 0;
+  const WRONG_ANSWER_PENALTY_PCT = 10;
+  let targetPenaltyPct = 0;
+  let displayPenaltyPct = 0;
+  let lungeUntil = 0;
+  let lastFrameTs = 0;
   let startedAt = Date.now();
   let finished = false;
   let caughtState = false;
@@ -37,10 +42,10 @@ export function renderScienceChaseScreen(rootEl, ctx, levelId, monsterObj, openi
   function getRace() {
     const runnerPct = Math.min(100, (solved / needed) * 100);
     const elapsed = (Date.now() - startedAt) / 1000;
-    const rawChaser = (elapsed / getPaceSec()) * 100 - 28;
+    const rawChaser = (elapsed / getPaceSec()) * 100 - 28 + displayPenaltyPct;
     const chaserPct = Math.min(100, Math.max(0, rawChaser));
-    const caught = !finished && elapsed > 8 && rawChaser >= runnerPct && runnerPct < 100;
-    return { runnerPct, chaserPct, caught: caughtState || caught };
+    const caught = !finished && (elapsed > 8 || displayPenaltyPct > 0) && rawChaser >= runnerPct && runnerPct < 100;
+    return { runnerPct, rawChaser, chaserPct, caught: caughtState || caught };
   }
 
   function buildHtml() {
@@ -116,6 +121,8 @@ export function renderScienceChaseScreen(rootEl, ctx, levelId, monsterObj, openi
       else { currentQ = generateScienceQuestion(level.id); renderQuestion(); }
     } else {
       errors += 1;
+      targetPenaltyPct += WRONG_ANSWER_PENALTY_PCT;
+      lungeUntil = performance.now() + 450;
       streak = 0;
       gameAudio.playKeyMiss();
       if (btnEl) {
@@ -226,6 +233,11 @@ export function renderScienceChaseScreen(rootEl, ctx, levelId, monsterObj, openi
 
   function drawArena(ts) {
     const t = ts / 1000;
+    const dt = lastFrameTs ? Math.min(0.1, (ts - lastFrameTs) / 1000) : 0.016;
+    lastFrameTs = ts;
+    if (displayPenaltyPct < targetPenaltyPct) {
+      displayPenaltyPct = Math.min(targetPenaltyPct, displayPenaltyPct + dt * 32);
+    }
     const race = getRace();
     if (!finished && race.caught) handleCaught();
 
@@ -247,9 +259,14 @@ export function renderScienceChaseScreen(rootEl, ctx, levelId, monsterObj, openi
     gctx.fillRect(finishX + 5, groundY - 80, 34, 24);
     drawStarIcon(gctx, finishX + 22, groundY - 68, 9);
 
-    const startX = 130;
+    const startX = 185;
     const heroX = startX + (finishX - startX - 24) * (race.runnerPct / 100);
-    const chaserX = Math.max(46, heroX - Math.max(24, (race.runnerPct - race.chaserPct) * 5.2 + 78));
+    const gap = Math.max(0, race.runnerPct - race.rawChaser);
+    const chaserX = Math.max(46, heroX - Math.max(22, gap * 3.8 + 26));
+    if (performance.now() < lungeUntil) {
+      gctx.fillStyle = "#ef4444";
+      for (let i = 0; i < 3; i++) gctx.fillRect(chaserX - 54 - i * 8, groundY - 44 + i * 12, 22, 4);
+    }
 
     if (streak >= 2) {
       ["#ef4444", "#f59e0b", "#10b981", "#3b82f6", "#a855f7"].forEach((c, i) => {
