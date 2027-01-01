@@ -5,6 +5,6 @@ export const GAME_CONFIG = {
   storageKey: "lke_game_state_v1",
   cachePrefix: "lke-pwa-",
   manifestId: "/lab-kitchen-escape/",
-  defaultFriendlyPace: false,
+  defaultFriendlyPace: true,
   defaultVoiceEnabled: true
 };

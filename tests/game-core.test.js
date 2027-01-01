@@ -16,6 +16,7 @@ test("same-origin isolation guard: unique storageKey, cachePrefix, and manifest 
   assert.equal(GAME_CONFIG.storageKey, "lke_game_state_v1");
   assert.equal(STORAGE_KEY, "lke_game_state_v1");
   assert.equal(GAME_CONFIG.cachePrefix, "lke-pwa-");
+  assert.equal(GAME_CONFIG.defaultFriendlyPace, true);
   const manifest = JSON.parse(fs.readFileSync(path.resolve("manifest.webmanifest"), "utf8"));
   assert.equal(manifest.id, "/lab-kitchen-escape/");
   const sw = fs.readFileSync(path.resolve("sw.js"), "utf8");
